@@ -1,0 +1,12 @@
+[install]
+# Seconds. Only install versions that have been public for at least a day.
+minimumReleaseAge = 86400
+minimumReleaseAgeExcludes = ["@concertypin/config"]
+
+[test]
+root = "tests"
+preload = ["./tests/setup.ts"]
+coverage = true
+coverageReporter = ["text", "lcov"]
+coverageThreshold = { lines = 0.5, functions = 0.5 }
+coverageSkipTestFiles = true

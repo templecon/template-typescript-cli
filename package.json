@@ -1,0 +1,45 @@
+{
+    "name": "template-typescript-cli",
+    "private": true,
+    "version": "0.0.0",
+    "type": "module",
+    "license": "MIT",
+    "author": {
+        "name": "concertypin",
+        "url": "https://github.com/concertypin"
+    },
+    "bin": {
+        "template-typescript-cli": "./dist/cli.js"
+    },
+    "files": [
+        "dist"
+    ],
+    "scripts": {
+        "dev": "bun --watch src/cli.ts",
+        "start": "bun src/cli.ts",
+        "build": "bun scripts/build.ts",
+        "format": "oxfmt --write .",
+        "format:check": "oxfmt --check .",
+        "lint:check": "oxlint .",
+        "lint": "oxlint . --fix",
+        "postinstall": "simple-git-hooks",
+        "check": "bun run format && bun run lint && bun run test",
+        "test": "bun test"
+    },
+    "engines": {
+        "bun": ">=1.4"
+    },
+    "packageManager": "bun@1.4.2",
+    "dependencies": {
+        "commander": "^15.0.0"
+    },
+    "devDependencies": {
+        "@concertypin/config": "^0.5.0",
+        "@types/bun": "^1.4.3",
+        "oxfmt": "^0.73.0",
+        "oxlint": "^1.88.0",
+        "oxlint-tsgolint": "^7.0.2004",
+        "simple-git-hooks": "^2.14.0",
+        "typescript": "^7.0.2"
+    }
+}

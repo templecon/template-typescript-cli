@@ -1,0 +1,38 @@
+name: Publish
+
+on:
+  workflow_dispatch:
+  # Uncomment to publish automatically on every version tag.
+  # push:
+  #   tags: ["v*.*.*"]
+
+permissions:
+  contents: read
+  id-token: write # npm Trusted Publishing (OIDC) + provenance
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Bun
+        uses: ./.github/actions/setup-bun
+
+      - name: Build
+        run: bun run build
+
+      - name: Test
+        run: bun run test
+
+      # `bun publish` supports neither OIDC nor provenance, so publish with npm.
+      - name: Set up Node.js for npm
+        uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+          registry-url: "https://registry.npmjs.org"
+          package-manager-cache: false # never use caching in release builds
+
+      - name: Publish package
+        run: npm publish --provenance --access public

@@ -1,0 +1,43 @@
+{
+    "compilerOptions": {
+        // Environment
+        "lib": ["ESNext"],
+        "target": "ESNext",
+        "types": ["bun"],
+
+        // Modules (Bun does the bundling, TypeScript only type-checks)
+        "module": "Preserve",
+        "moduleDetection": "force",
+        "moduleResolution": "bundler",
+        "paths": {
+            "@/*": ["./src/*"],
+            "@pkg": ["./package.json"]
+        },
+        "allowImportingTsExtensions": true,
+        "resolveJsonModule": true,
+        "noEmit": true,
+
+        // JavaScript support
+        "allowJs": true,
+        "checkJs": true,
+
+        // Interop constraints
+        "isolatedModules": true,
+        "verbatimModuleSyntax": true,
+        "esModuleInterop": true,
+        "forceConsistentCasingInFileNames": true,
+
+        // Type checking
+        "strict": true,
+        "exactOptionalPropertyTypes": true,
+        "noFallthroughCasesInSwitch": true,
+        "noUncheckedIndexedAccess": true,
+        "noImplicitOverride": true,
+        // Handled by lint
+        "noUnusedLocals": false,
+        "noUnusedParameters": false,
+
+        "skipLibCheck": true
+    },
+    "include": ["src", "tests", "scripts", "./*.ts", "./.simple-git-hooks.mjs"]
+}
