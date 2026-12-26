@@ -22,3 +22,6 @@ jobs:
 
       - name: Run lint
         run: bun run lint:check
+
+      - name: Check that lint still catches problems
+        run: bun run lint:canary
