@@ -9,7 +9,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Bun
         uses: ./.github/actions/setup-bun
@@ -22,3 +22,6 @@ jobs:
 
       - name: Run lint
         run: bun run lint:check
+
+      - name: Check that lint still catches problems
+        run: bun run lint:canary

@@ -20,6 +20,7 @@
         "build": "bun scripts/build.ts",
         "format": "oxfmt --write .",
         "format:check": "oxfmt --check .",
+        "lint:canary": "bun scripts/lint-canary.ts",
         "lint:check": "oxlint .",
         "lint": "oxlint . --fix",
         "postinstall": "simple-git-hooks",
